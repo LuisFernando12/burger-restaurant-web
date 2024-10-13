@@ -5,6 +5,7 @@ import Burgers from "../pages/Burgers";
 import Error from "../pages/Error";
 import Checkout from "../pages/Checkout ";
 import Login from "../pages/Login";
+import Drinks from "../pages/Drinks";
 
 const router = createBrowserRouter([
     {
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
     {
         path: "/burgers",
         element: <Burgers/>
+    },
+    {
+        path: "/drinks",
+        element: <Drinks/>
     },
     {
         path: "/checkout",

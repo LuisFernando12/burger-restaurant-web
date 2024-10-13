@@ -4,14 +4,32 @@ import dessertImg from "../../assets/dessert.png";
 import Card from "../../components/Card";
 import Footer from "../../components/Footer";
 import NavBar from "../../components/NavBar";
+import { dessertService } from "../../services/desserts";
 const Desserts: React.FC = () => {
+  const [desserts, setDesserts] = React.useState<[]>();
+  const dessertsService = dessertService();
+  const findDesserts = async () => {
+    try {
+      const dessertsResult = await dessertsService.getAllDesserts();
+      console.log(dessertsResult);
+      setDesserts(dessertsResult);
+    } catch (error) {
+      console.log(error);
+      
+    }
+  }
+  React.useEffect(() => {  
+    findDesserts();
+  }, []);
   return (
     <div className="flex flex-col gap-10">
       <NavBar />
       <div className="mt-12">
         <CategoryCard />
       </div>
-      <h1 className="text-3xl font-bold ml-28">Sobremesas</h1>
+      <div className="self-center w-[78%]">
+        <h1 className="text-3xl font-bold self-center">Sobremesas</h1>
+      </div>
       <div
         className="
          grid
@@ -22,13 +40,15 @@ const Desserts: React.FC = () => {
          notebook:grid-cols-5 
          desktop:grid-cols-6 
          gap-12 
-         self-center"
+         self-center
+         min-h-48"
       >
-        {Array.from({ length: 20 }).map(() => (
+        {desserts?.map((dessert: any) => (
           <Card
-            name="Mouse de Nutella com Morango"
+            key={dessert.id}
+            name={dessert.name}
             image={dessertImg}
-            price={6}
+            price={dessert.price}
           />
         ))}
       </div>
