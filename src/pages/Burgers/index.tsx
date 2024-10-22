@@ -4,14 +4,23 @@ import CategoryCard from "../../components/CategoryCard";
 import Footer from "../../components/Footer";
 import burgerImg from "../../assets/burgers.png";
 import Card from "../../components/Card";
+import { getAllBurgers } from "../../services/burgers";
 const Burgers: React.FC = () => {
+  const [burgers, setBurgers] = React.useState<[any]>()
+  const findBurgers = async () => {
+    const burgersResult = await getAllBurgers();
+    setBurgers(burgersResult);
+  }
+  React.useEffect(() => {
+    findBurgers();
+  }, []);
   return (
     <div className="flex flex-col h-auto gap-10 w-full">
       <NavBar />
       <div className="mt-12">
         <CategoryCard />
       </div>
-      <h1 className="text-3xl font-bold ml-28">Sobremesas</h1>
+      <h1 className="text-3xl font-bold ml-28">Hamburgeres</h1>
       <div
         className="
          grid
@@ -21,13 +30,15 @@ const Burgers: React.FC = () => {
          notebook:grid-cols-5 
          desktop:grid-cols-6 
          gap-12 
-         self-center"
+         self-center
+         min-h-48"
       >
-        {Array.from({ length: 20 }).map(() => (
+        {burgers?.map((burger) => (
           <Card
-            name="Mouse de Nutella com Morango"
+            key={burger.id}
+            name={burger.name}
             image={burgerImg}
-            price={6}
+            price={burger.price}
           />
         ))}
       </div>
