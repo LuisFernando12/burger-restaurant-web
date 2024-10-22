@@ -17,7 +17,7 @@ const Login: React.FC = () => {
     setIsTranslate(!isTranslate);
   };
   return (
-    <div className= "flex  duration-500 h-screen w-full bg-primary">
+    <div className= "flex  duration-500 h-screen w-full bg-primary ">
       <div className={`w-2/4 h-screen bg-center flex flex-col duration-1000 ease-in-out transition-transform transform ${isTranslate? 'translate-x-0': 'translate-x-full'} relative z-20`}>
         <img
           className="h-screen w-full bg-cover bg-no-repeat bg-center"

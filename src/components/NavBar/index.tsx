@@ -38,7 +38,7 @@ const NavBar: React.FC<INavBar> = (props: INavBar) => {
 
   return (
     <>
-      <nav className="bg-red-700 h-16 w-full flex flex-row justify-between rounded-b-xl fixed z-[99]">
+      <nav className="bg-red-700 h-16 w-full flex flex-row justify-between rounded-b-xl fixed z-[80]">
         <div>
           <img src={logo} alt="Logo" title="logo" className="w-20 h-20 cursor-pointer" onClick={() => navigate("/")} />
         </div>

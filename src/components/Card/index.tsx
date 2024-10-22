@@ -14,10 +14,10 @@ const Card: React.FC<ICard> = (props: ICard) => {
          bg-white flex ${props.horizontal? 'flex-row': 'flex-col'} items-center px-4 py-6 gap-3
           cursor-pointer active:shadow-none active:opacity-60`}>
           <img src={props.image} alt="" className='phone:w-[98%]' />
-          <div className='w-full overflow-hidden text-center'>
+          <div className='w-full overflow-hidden text-center h-14'>
             <strong className="phone:text-md text-lg"> {props.name}</strong>
           </div>
-         {props.price && <span>{Intl.NumberFormat("pt-br", {style: 'currency', currency: 'BRL'}).format(props.price)}</span>}
+          {props.price && <span>{Intl.NumberFormat("pt-br", {style: 'currency', currency: 'BRL'}).format(props.price)}</span>}
         </div>
       );
 }

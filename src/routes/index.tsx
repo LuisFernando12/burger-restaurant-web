@@ -6,6 +6,7 @@ import Error from "../pages/Error";
 import Checkout from "../pages/Checkout ";
 import Login from "../pages/Login";
 import Drinks from "../pages/Drinks";
+import Test from "../pages/Test";
 
 const router = createBrowserRouter([
     {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
     {
         path: "/checkout",
         element: <Checkout/>
+    },
+    {
+        path: "/test",
+        element: <Test/>
     },
     {
         path: "/login",
