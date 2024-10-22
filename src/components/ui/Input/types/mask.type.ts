@@ -1,0 +1,1 @@
+export type MaskType = "cpf" | "cep" | "phone";
