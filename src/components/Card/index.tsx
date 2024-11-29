@@ -18,6 +18,7 @@ const Card: React.FC<ICard> = (props: ICard) => {
             <strong className="phone:text-md text-lg"> {props.name}</strong>
           </div>
           {props.price && <span>{Intl.NumberFormat("pt-br", {style: 'currency', currency: 'BRL'}).format(props.price)}</span>}
+          {/* <div className="w-full h-10 bg-slate-400"></div> */}
         </div>
       );
 }

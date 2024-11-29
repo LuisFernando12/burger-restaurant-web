@@ -16,7 +16,7 @@ export interface IInput {
   name: string;
   type?: InputType;
   placeholder?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void ;
   value?: string;
   rounded?: RoundedType;
   outlined?: boolean;

@@ -29,10 +29,20 @@ module.exports = {
       show: {
         '0%, 49.99%': { opacity: 0 },
         '50%, 100%': { opacity: 1 },
+      },
+      slideIn: {
+        '0%': { transform: 'translateX(200%)', easing: 'ease-in-out'  },
+        '100%': { transform: 'translateX(0)', easing: 'ease-in-out' },
+      },
+      slideOut: {
+        '0%': { transform: 'translateX(0)', easing: 'ease-in-out' },
+        '100%': { transform: 'translateX(200%)', easing: 'ease-in-out' },
       }
     },
     animation: {
       show: 'show 1s ease-in-out ',
+      slideIn: 'slideIn 1s ease-in-out',
+      slideOut: 'slideOut 1s ease-in-out',
     }
   },
   plugins: [],

@@ -11,11 +11,9 @@ const Desserts: React.FC = () => {
   const findDesserts = async () => {
     try {
       const dessertsResult = await dessertsService.getAllDesserts();
-      console.log(dessertsResult);
       setDesserts(dessertsResult);
     } catch (error) {
       console.log(error);
-      
     }
   }
   React.useEffect(() => {  

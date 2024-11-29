@@ -1,7 +1,9 @@
 import React from "react";
-import If from "../../utils/if";
+
 import { MdCheckCircle, MdError, MdInfo, MdWarning } from "react-icons/md";
+import If from "../../../../utils/if";
 import IToast from "../../interface/toast.interface";
+
 
 enum BorderColors {
   success = "border-success",
@@ -75,7 +77,7 @@ const ToastComponent: React.FC<IToast> = ({
   return (
     <div
       className={`
-            bg-white fixed z-50  border-b-4 border-solid ${type && BorderColors[type]}
+            bg-white fixed z-[99] border-b-4 border-solid ${type && BorderColors[type]}
             ${showToastState ? positionDirection === "center" ? "translate-y-0" :"translate-x-0" : translateX }
             ${position && ToastPosition[position]}
               transition-transform transform duration-[800ms] ease-linear right-16

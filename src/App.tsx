@@ -1,6 +1,7 @@
 import { RouterProvider } from "react-router-dom";
 import router from "./routes";
-import { ToastProvider } from "./context/Toast/toast.provider";
+import { ToastProvider } from "./components/ui/toast/context/Toast/toast.provider";
+
 
 function App() {
   return (
