@@ -5,7 +5,6 @@ import Footer from '../../components/Footer';
 import Card from '../../components/Card';
 import drinkImg from '../../assets/drinks.png'
 import { DrinkServices } from '../../services/drinks';
-// import { Container } from './styles';
 
 const Drinks: React.FC = () => {
     const [drinks, setDrinks] = React.useState<[]>();
@@ -20,6 +19,7 @@ const Drinks: React.FC = () => {
     }
     React.useEffect(() => {  
       findDrinks();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     return (
         <div className="flex flex-col min-h-screen h-auto gap-10 w-full">

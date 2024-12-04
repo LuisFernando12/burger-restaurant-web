@@ -1,10 +1,6 @@
 import { AxiosError } from "axios";
 import api from "../../api";
 
-interface ITokenObject {
-  access_token: string;
-  expireIn: number;
-}
 export const AuthService = () => {
   const isAuthenticated = () => {
     return localStorage.getItem("access_token") !== null;

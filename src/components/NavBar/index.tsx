@@ -7,7 +7,6 @@ interface INavBar{
 }
 const NavBar: React.FC<INavBar> = ({hiddenMenus}) => {
   const navBarModel = useNavBar({hiddenMenus});
-
   return (
     <NavBarView {...navBarModel} />
   );

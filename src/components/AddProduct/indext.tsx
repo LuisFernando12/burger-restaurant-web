@@ -5,7 +5,7 @@ import {
   MdRemoveCircleOutline,
 } from "react-icons/md";
 import { IAddProduct } from "../../interface/addProduct.interface";
-import { useShopCart } from "../../hooks/shopCart";
+import { useShopCart } from "../../contexts/shopCartContext/useShopCart";
 
 
 const AddProduct: React.FC<IAddProduct> = ({ id, name, price, image, close}) => {

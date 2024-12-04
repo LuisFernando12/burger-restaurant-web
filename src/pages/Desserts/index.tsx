@@ -18,6 +18,7 @@ const Desserts: React.FC = () => {
   }
   React.useEffect(() => {  
     findDesserts();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div className="flex flex-col gap-10">
