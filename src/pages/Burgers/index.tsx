@@ -4,20 +4,22 @@ import CategoryCard from "../../components/CategoryCard";
 import Footer from "../../components/Footer";
 import burgerImg from "../../assets/burgers.png";
 import Card from "../../components/Card";
-import { getAllBurgers } from "../../services/burgers";
 import AddProduct from "../../components/AddProduct/indext";
 import { IAddProduct } from "../../interface/addProduct.interface";
+import { ProductService } from "../../services/product";
 
 const Burgers: React.FC = () => {
   const [burgers, setBurgers] = React.useState<[any]>();
   const [addBurger, setAddBurger] = React.useState<Omit<IAddProduct, 'close'> | null>();
   const burgerRef = React.useRef<any>(null);
+  const productService = ProductService();
   const findBurgers = async () => {
-    const burgersResult = await getAllBurgers();
+    const burgersResult = await productService.findProductByCategory("FOOD");
     setBurgers(burgersResult);
   };
   React.useEffect(() => {
     findBurgers();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div className="flex flex-col h-auto gap-10" ref={burgerRef}>

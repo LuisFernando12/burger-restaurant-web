@@ -4,13 +4,13 @@ import dessertImg from "../../assets/dessert.png";
 import Card from "../../components/Card";
 import Footer from "../../components/Footer";
 import NavBar from "../../components/NavBar";
-import { dessertService } from "../../services/desserts";
+import { ProductService } from "../../services/product";
 const Desserts: React.FC = () => {
   const [desserts, setDesserts] = React.useState<[]>();
-  const dessertsService = dessertService();
+  const productService = ProductService()
   const findDesserts = async () => {
     try {
-      const dessertsResult = await dessertsService.getAllDesserts();
+      const dessertsResult = await productService.findProductByCategory("DESSERT");
       setDesserts(dessertsResult);
     } catch (error) {
       console.log(error);

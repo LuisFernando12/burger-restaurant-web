@@ -1,7 +1,6 @@
 import axios from "axios";
-const base_url = 'http://localhost:3000';
+const base_url = process.env.REACT_APP_BASE_URL;
 
-// Create a new axios instance with baseURL and authorization headers.
 const api = 
     axios.create({
         baseURL: base_url,

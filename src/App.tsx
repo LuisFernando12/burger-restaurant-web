@@ -3,9 +3,6 @@ import router from "./routes";
 import { ToastProvider } from "./components/ui/toast/context/Toast/toast.provider";
 import { ShopCartProvider } from "./contexts/shopCartContext/shopCart.provider";
 
-
-
-
 function App() {
   return (
     <ToastProvider>
